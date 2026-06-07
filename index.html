@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Carlos Eduardo, desenvolvedor Python com interesse em Linux e cybersecurity.">
+  <title>Carlos Eduardo | Desenvolvedor Python</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-soft: #111827;
+      --panel: #161b22;
+      --panel-strong: #1f2937;
+      --text: #f0f6fc;
+      --muted: #9ca3af;
+      --line: rgba(148, 163, 184, 0.18);
+      --green: #39ff14;
+      --green-soft: rgba(57, 255, 20, 0.14);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.2);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.36);
+      --radius: 8px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(57, 255, 20, 0.08), transparent 26rem),
+        radial-gradient(circle at 88% 6%, rgba(124, 58, 237, 0.12), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 17, 23, 0.86);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .brand i {
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      border-radius: 999px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .section-title {
+      margin-bottom: 18px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .section-lead {
+      max-width: 720px;
+      margin-bottom: 42px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .hero {
+      display: grid;
+      min-height: 100vh;
+      align-items: center;
+      padding-top: 112px;
+      padding-bottom: 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      border: 1px solid rgba(57, 255, 20, 0.34);
+      border-radius: 999px;
+      padding: 8px 13px;
+      background: rgba(57, 255, 20, 0.08);
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      animation: pulse 2.4s infinite;
+    }
+
+    .badge-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 16px var(--green);
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 0.96;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .type-row {
+      min-height: 42px;
+      margin-top: 24px;
+      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(1.12rem, 3vw, 1.72rem);
+      font-weight: 700;
+    }
+
+    .typewriter {
+      color: var(--green);
+    }
+
+    .cursor {
+      display: inline-block;
+      margin-left: 4px;
+      color: var(--green);
+      animation: blink 850ms infinite;
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions,
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 0 18px;
+      font-weight: 800;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #07110b;
+      box-shadow: 0 0 24px rgba(57, 255, 20, 0.22);
+    }
+
+    .btn-secondary {
+      border-color: rgba(124, 58, 237, 0.7);
+      background: rgba(124, 58, 237, 0.12);
+      color: var(--text);
+    }
+
+    .social-links {
+      margin-top: 24px;
+    }
+
+    .social-links a,
+    .contact-link {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 13px;
+      background: rgba(22, 27, 34, 0.78);
+      color: var(--muted);
+      font-weight: 700;
+      transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .social-links a:hover,
+    .contact-link:hover {
+      border-color: rgba(57, 255, 20, 0.5);
+      color: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .terminal-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(22, 27, 34, 0.82);
+      box-shadow: var(--shadow);
+    }
+
+    .terminal-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      border-bottom: 1px solid var(--line);
+      padding: 0 15px;
+      background: #0b1220;
+    }
+
+    .terminal-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: #ef4444;
+    }
+
+    .terminal-dot:nth-child(2) {
+      background: #f59e0b;
+    }
+
+    .terminal-dot:nth-child(3) {
+      background: var(--green);
+    }
+
+    .terminal-body {
+      min-height: 360px;
+      padding: 26px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.94rem;
+    }
+
+    .terminal-line {
+      margin-bottom: 15px;
+      color: var(--muted);
+    }
+
+    .terminal-line strong {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .terminal-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+      list-style: none;
+    }
+
+    .terminal-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+    }
+
+    .terminal-list i {
+      color: var(--green);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      align-items: start;
+      gap: 42px;
+    }
+
+    .profile-card,
+    .fact-card,
+    .project-card,
+    .study-card,
+    .contact-panel,
+    .contact-form {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(22, 27, 34, 0.78);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    }
+
+    .profile-card {
+      padding: 22px;
+    }
+
+    .profile-card img {
+      width: 100%;
+      aspect-ratio: 1;
+      border: 2px solid rgba(57, 255, 20, 0.32);
+      border-radius: var(--radius);
+      object-fit: cover;
+    }
+
+    .profile-card h3 {
+      margin-top: 18px;
+      font-size: 1.32rem;
+    }
+
+    .profile-card p {
+      color: var(--muted);
+    }
+
+    .about-content > p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .skills {
+      display: grid;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .skill-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .skill-head span:last-child {
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .skill-track {
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #0b1220;
+    }
+
+    .skill-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--green), var(--purple));
+      transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .fact-card {
+      padding: 18px;
+    }
+
+    .fact-card i {
+      margin-bottom: 12px;
+      color: var(--green);
+      font-size: 1.25rem;
+    }
+
+    .fact-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .fact-card strong {
+      display: block;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .study-grid,
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .study-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 100px;
+      padding: 20px;
+    }
+
+    .study-card i {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 1.35rem;
+    }
+
+    .study-card strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .study-card span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .project-card {
+      display: flex;
+      min-height: 340px;
+      flex-direction: column;
+      padding: 24px;
+      transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(57, 255, 20, 0.45);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+      transform: translateY(-6px);
+    }
+
+    .project-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border-radius: var(--radius);
+      background: var(--purple-soft);
+      color: #c4b5fd;
+      font-size: 1.35rem;
+    }
+
+    .project-card h3 {
+      margin-top: 20px;
+      font-size: 1.35rem;
+    }
+
+    .project-card p {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      border: 1px solid rgba(57, 255, 20, 0.24);
+      border-radius: 999px;
+      padding: 5px 10px;
+      background: rgba(57, 255, 20, 0.07);
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .project-card .btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .future-card {
+      border-style: dashed;
+      background:
+        linear-gradient(135deg, rgba(57, 255, 20, 0.08), rgba(124, 58, 237, 0.12)),
+        rgba(22, 27, 34, 0.6);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 22px;
+      max-width: 860px;
+      margin-top: 28px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 16px;
+      width: 2px;
+      background: linear-gradient(var(--green), var(--purple));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 54px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      width: 22px;
+      height: 22px;
+      border: 4px solid var(--bg);
+      border-radius: 999px;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(57, 255, 20, 0.55);
+    }
+
+    .timeline-content {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      background: rgba(22, 27, 34, 0.78);
+    }
+
+    .timeline-content time {
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .timeline-content h3 {
+      margin-top: 4px;
+      font-size: 1.1rem;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 24px;
+    }
+
+    .contact-panel,
+    .contact-form {
+      padding: 24px;
+    }
+
+    .contact-panel h3,
+    .contact-form h3 {
+      margin-bottom: 12px;
+      font-size: 1.45rem;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      background: #0b1220;
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(57, 255, 20, 0.72);
+      box-shadow: 0 0 0 4px rgba(57, 255, 20, 0.1);
+    }
+
+    .form-note {
+      min-height: 24px;
+      color: var(--green);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.86rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes blink {
+      0%, 45% {
+        opacity: 1;
+      }
+
+      46%, 100% {
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.18);
+      }
+
+      50% {
+        box-shadow: 0 0 0 10px rgba(57, 255, 20, 0);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .menu-toggle {
+        display: grid;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        right: 16px;
+        display: none;
+        width: min(260px, calc(100vw - 32px));
+        flex-direction: column;
+        align-items: stretch;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 10px;
+        background: rgba(13, 17, 23, 0.98);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        border-radius: var(--radius);
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .terminal-card {
+        order: -1;
+      }
+
+      .profile-card {
+        max-width: 380px;
+      }
+
+      .facts-grid,
+      .study-grid,
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 24px, var(--max-width));
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 112px;
+      }
+
+      .hero-actions .btn,
+      .social-links a {
+        width: 100%;
+      }
+
+      .terminal-body {
+        min-height: 300px;
+        padding: 20px;
+        font-size: 0.82rem;
+      }
+
+      .facts-grid,
+      .study-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <nav class="container nav-inner" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="Ir para o início">
+        <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+        <span>carlos.dev</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="#inicio" class="active">Início</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#estudos">Estudos</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#jornada">Jornada</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            Open to Work
+          </div>
+          <h1>Carlos <span>Eduardo</span></h1>
+          <p class="type-row">
+            <span class="typewriter" aria-live="polite"></span><span class="cursor">|</span>
+          </p>
+          <p class="hero-copy">
+            Desenvolvedor Python com interesse em Linux e segurança da informação.
+            Focado em construir uma base sólida em programação, automação e boas práticas.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projetos">
+              <i class="fa-solid fa-code" aria-hidden="true"></i>
+              Ver Projetos
+            </a>
+            <a class="btn btn-secondary" href="#contato">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              Entre em contato
+            </a>
+          </div>
+
+          <div class="social-links" aria-label="Redes sociais">
+            <a href="https://github.com/carlos-eduardoc" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/carloseduardo-dev/" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <aside class="terminal-card reveal" aria-label="Resumo em terminal">
+          <div class="terminal-top">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+          </div>
+          <div class="terminal-body">
+            <p class="terminal-line"><strong>$ whoami</strong></p>
+            <p class="terminal-line">Carlos Eduardo</p>
+            <p class="terminal-line"><strong>$ stack --current</strong></p>
+            <ul class="terminal-list">
+              <li><i class="fa-brands fa-python" aria-hidden="true"></i> Python</li>
+              <li><i class="fa-brands fa-linux" aria-hidden="true"></i> Linux</li>
+              <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Cybersecurity</li>
+              <li><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Git/GitHub</li>
+            </ul>
+            <p class="terminal-line" style="margin-top: 24px;"><strong>$ status</strong></p>
+            <p class="terminal-line">aprendendo, praticando e compartilhando a jornada.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="sobre" class="reveal">
+      <div class="container">
+        <span class="section-kicker"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i> Sobre mim</span>
+        <h2 class="section-title">Base sólida, curiosidade prática e foco em segurança.</h2>
+        <p class="section-lead">
+          Um perfil em construção constante, com atenção aos fundamentos e vontade real de transformar estudo em prática.
+        </p>
+
+        <div class="about-grid">
+          <article class="profile-card">
+            <img src="https://avatars.githubusercontent.com/u/220083133?v=4" alt="Foto de perfil de Carlos Eduardo">
+            <h3>Carlos Eduardo</h3>
+            <p>Python • Linux • Cybersecurity</p>
+          </article>
+
+          <div class="about-content">
+            <p>
+              Desenvolvedor Python iniciante com foco em cybersecurity, estudando de forma autodidata
+              e com forte interesse por Linux, segurança da informação e automação. Compartilha sua jornada de
+              aprendizado no LinkedIn enquanto constrói projetos, fortalece lógica de programação e
+              pratica boas práticas de desenvolvimento.
+            </p>
+
+            <div class="skills" aria-label="Habilidades">
+              <div class="skill">
+                <div class="skill-head"><span>Python</span><span>65%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="65%"></div></div>
+              </div>
+              <div class="skill">
+                <div class="skill-head"><span>Linux</span><span>60%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="60%"></div></div>
+              </div>
+              <div class="skill">
+                <div class="skill-head"><span>Git/GitHub</span><span>55%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="55%"></div></div>
+              </div>
+              <div class="skill">
+                <div class="skill-head"><span>Lógica de Programação</span><span>70%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="70%"></div></div>
+              </div>
+            </div>
+
+            <div class="facts-grid" aria-label="Fatos rápidos">
+              <div class="fact-card">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <span>Localização</span>
+                <strong>Brasil</strong>
+              </div>
+              <div class="fact-card">
+                <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+                <span>Foco atual</span>
+                <strong>Python + Algoritmos</strong>
+              </div>
+              <div class="fact-card">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <span>Objetivo</span>
+                <strong>Trabalhar com cybersecurity</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="estudos" class="reveal">
+      <div class="container">
+        <span class="section-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Estudando agora</span>
+        <h2 class="section-title">Aprendizado com rotina e direção.</h2>
+        <p class="section-lead">
+          O foco atual está nos fundamentos que sustentam projetos melhores e uma entrada mais consistente em segurança.
+        </p>
+
+        <div class="study-grid">
+          <article class="study-card">
+            <i class="fa-brands fa-python" aria-hidden="true"></i>
+            <div>
+              <strong>Python</strong>
+              <span>Funções, modularização e scripts úteis.</span>
+            </div>
+          </article>
+          <article class="study-card">
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+            <div>
+              <strong>Algoritmos</strong>
+              <span>Lógica, estruturas e resolução de problemas.</span>
+            </div>
+          </article>
+          <article class="study-card">
+            <i class="fa-brands fa-linux" aria-hidden="true"></i>
+            <div>
+              <strong>Linux</strong>
+              <span>Terminal, ambiente dev e base para segurança.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projetos" class="reveal">
+      <div class="container">
+        <span class="section-kicker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Projetos</span>
+        <h2 class="section-title">Projetos publicados e próximos passos.</h2>
+        <p class="section-lead">
+          Repositórios simples, focados em praticar fundamentos de Python, terminal, algoritmos e organização de código.
+        </p>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-icon"><i class="fa-solid fa-film" aria-hidden="true"></i></div>
+            <h3>Videoteca</h3>
+            <p>
+              Gerenciador de filmes via terminal. Permite cadastrar, listar e buscar filmes usando tuplas e listas em Python.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Terminal</span>
+              <span class="tag">Git</span>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/carlos-eduardoc/VideoTeca" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              Ver no GitHub
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
+            <h3>Gerador de CPF</h3>
+            <p>
+              Script que gera CPFs válidos aplicando o algoritmo oficial da Receita Federal brasileira para cálculo dos dígitos verificadores.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Algoritmos</span>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/carlos-eduardoc/Gerador-de-CPF" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              Ver no GitHub
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+            <h3>Gerenciamento de Tarefas</h3>
+            <p>
+              Modelo CRUD sem banco de dados para gerenciar uma lista de tarefas, praticando criação,
+              listagem, atualização e remoção de itens em Python.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">CRUD</span>
+              <span class="tag">Terminal</span>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/carlos-eduardoc/Gerenciamento-de-Lista-de-tarefas" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              Ver no GitHub
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="jornada" class="reveal">
+      <div class="container">
+        <span class="section-kicker"><i class="fa-solid fa-route" aria-hidden="true"></i> Jornada</span>
+        <h2 class="section-title">Uma evolução construída etapa por etapa.</h2>
+        <p class="section-lead">
+          Da primeira base em Python aos próximos desafios em automação, segurança e exploração técnica.
+        </p>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <time>2024</time>
+              <h3>Início do aprendizado de Python</h3>
+              <p>Primeiros passos com lógica, sintaxe, terminal e resolução de exercícios.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <time>2025</time>
+              <h3>Primeiro projeto publicado no GitHub</h3>
+              <p>Publicação do projeto Videoteca, aplicando listas, tuplas e fluxo de terminal.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <time>2025</time>
+              <h3>Estudo de algoritmos</h3>
+              <p>Leitura e prática com Grokking Algorithms para fortalecer raciocínio computacional.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <time>Em andamento</time>
+              <h3>Funções, modularização e estruturas de dados</h3>
+              <p>Aprofundamento em código mais organizado, reutilizável e preparado para projetos maiores.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-content">
+              <time>Futuro</time>
+              <h3>Cybersecurity, exploit development e automação</h3>
+              <p>Aplicar Python e Linux em segurança ofensiva, scripts de apoio e laboratórios práticos.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="reveal">
+      <div class="container">
+        <span class="section-kicker"><i class="fa-solid fa-comments" aria-hidden="true"></i> Contato</span>
+        <h2 class="section-title">Aberto a oportunidades, colaborações e conexões!</h2>
+        <p class="section-lead">
+          Vamos conversar sobre tecnologia, aprendizado, Python, Linux ou caminhos para cybersecurity.
+        </p>
+
+        <div class="contact-grid">
+          <aside class="contact-panel">
+            <h3>Onde me encontrar</h3>
+            <p>
+              Acompanhe meus projetos no GitHub e minha jornada de aprendizado no LinkedIn.
+            </p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:carlosprofissional0@outlook.com">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                carlosprofissional0@outlook.com
+              </a>
+              <a class="contact-link" href="https://github.com/carlos-eduardoc" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                github.com/carlos-eduardoc
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/carloseduardo-dev/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                linkedin.com/in/carloseduardo-dev
+              </a>
+            </div>
+          </aside>
+
+          <form class="contact-form" id="contactForm">
+            <h3>Mensagem rápida</h3>
+            <div class="form-grid">
+              <label>
+                Nome
+                <input type="text" name="nome" placeholder="Seu nome" autocomplete="name" required>
+              </label>
+              <label>
+                E-mail
+                <input type="email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+              </label>
+              <label>
+                Mensagem
+                <textarea name="mensagem" placeholder="Escreva sua mensagem..." required></textarea>
+              </label>
+              <button class="btn btn-primary" type="submit">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                Enviar mensagem
+              </button>
+              <p class="form-note" id="formNote" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">/* always learning */</div>
+  </footer>
+
+  <script>
+    // Efeito typewriter do hero.
+    const titles = ["Desenvolvedor Python", "Entusiasta de Cybersecurity", "Linux User"];
+    const typewriter = document.querySelector(".typewriter");
+    let titleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function typeTitle() {
+      const currentTitle = titles[titleIndex];
+      const visibleText = currentTitle.slice(0, charIndex);
+      typewriter.textContent = visibleText;
+
+      if (!deleting && charIndex < currentTitle.length) {
+        charIndex += 1;
+        setTimeout(typeTitle, 82);
+        return;
+      }
+
+      if (!deleting && charIndex === currentTitle.length) {
+        deleting = true;
+        setTimeout(typeTitle, 1350);
+        return;
+      }
+
+      if (deleting && charIndex > 0) {
+        charIndex -= 1;
+        setTimeout(typeTitle, 42);
+        return;
+      }
+
+      deleting = false;
+      titleIndex = (titleIndex + 1) % titles.length;
+      setTimeout(typeTitle, 260);
+    }
+
+    typeTitle();
+
+    // Menu mobile com fechamento automático ao clicar em um link.
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.matches("a")) {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
+      }
+    });
+
+    // Fade-in das seções e animação das barras de habilidades.
+    const revealElements = document.querySelectorAll(".reveal");
+    const skillFills = document.querySelectorAll(".skill-fill");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+
+          if (entry.target.id === "sobre") {
+            skillFills.forEach((fill) => {
+              fill.style.width = fill.dataset.width;
+            });
+          }
+        }
+      });
+    }, { threshold: 0.18 });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+
+    // Highlight do link da navbar conforme a seção visível.
+    const sections = document.querySelectorAll("main section");
+    const navAnchors = document.querySelectorAll(".nav-links a");
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const activeId = entry.target.id;
+
+          navAnchors.forEach((anchor) => {
+            anchor.classList.toggle("active", anchor.getAttribute("href") === `#${activeId}`);
+          });
+        }
+      });
+    }, {
+      rootMargin: "-42% 0px -50% 0px",
+      threshold: 0
+    });
+
+    sections.forEach((section) => activeObserver.observe(section));
+
+    // Formulário via mailto: abre o cliente de e-mail do visitante com os dados preenchidos.
+    const contactForm = document.querySelector("#contactForm");
+    const formNote = document.querySelector("#formNote");
+    const contactEmail = "carlosprofissional0@outlook.com";
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(contactForm);
+      const name = formData.get("nome").trim();
+      const email = formData.get("email").trim();
+      const message = formData.get("mensagem").trim();
+      const subject = encodeURIComponent(`Contato pelo portfólio - ${name}`);
+      const body = encodeURIComponent(
+        `Nome: ${name}\nE-mail: ${email}\n\nMensagem:\n${message}`
+      );
+
+      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+      formNote.textContent = "Abrindo seu aplicativo de e-mail para enviar a mensagem.";
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
