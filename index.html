@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de Carlos Eduardo, desenvolvedor Python com interesse em Linux e cybersecurity.">
+  <meta name="description" content="Portfólio de Carlos Eduardo, desenvolvedor Python em evolução rumo à segurança ofensiva.">
   <title>Carlos Eduardo | Desenvolvedor Python</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,19 +12,19 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
-      --bg: #0d1117;
-      --bg-soft: #111827;
-      --panel: #161b22;
-      --panel-strong: #1f2937;
-      --text: #f0f6fc;
-      --muted: #9ca3af;
-      --line: rgba(148, 163, 184, 0.18);
-      --green: #39ff14;
-      --green-soft: rgba(57, 255, 20, 0.14);
+      --bg: #08060d;
+      --bg-soft: #100b18;
+      --panel: #120d1b;
+      --panel-strong: #1c1229;
+      --text: #ffffff;
+      --muted: #c4bccd;
+      --line: rgba(255, 255, 255, 0.16);
+      --green: #b45cff;
+      --green-soft: rgba(180, 92, 255, 0.14);
       --purple: #7c3aed;
-      --purple-soft: rgba(124, 58, 237, 0.2);
-      --shadow: 0 18px 45px rgba(0, 0, 0, 0.36);
-      --radius: 8px;
+      --purple-soft: rgba(124, 58, 237, 0.24);
+      --shadow: 14px 14px 0 rgba(124, 58, 237, 0.12);
+      --radius: 0;
       --max-width: 1120px;
     }
 
@@ -42,9 +42,12 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 18%, rgba(57, 255, 20, 0.08), transparent 26rem),
-        radial-gradient(circle at 88% 6%, rgba(124, 58, 237, 0.12), transparent 30rem),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        radial-gradient(circle at 86% 10%, rgba(180, 92, 255, 0.2), transparent 24rem),
+        radial-gradient(circle at 10% 78%, rgba(124, 58, 237, 0.13), transparent 26rem),
         var(--bg);
+      background-size: 36px 36px, 36px 36px, auto, auto, auto;
       color: var(--text);
       font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
@@ -72,7 +75,7 @@
       z-index: 50;
       width: 100%;
       border-bottom: 1px solid var(--line);
-      background: rgba(13, 17, 23, 0.86);
+      background: rgba(8, 6, 13, 0.9);
       backdrop-filter: blur(18px);
     }
 
@@ -90,7 +93,7 @@
       gap: 10px;
       font-family: "JetBrains Mono", monospace;
       font-weight: 700;
-      letter-spacing: 0;
+      letter-spacing: 0.04em;
     }
 
     .brand i {
@@ -108,7 +111,7 @@
       display: inline-flex;
       align-items: center;
       min-height: 40px;
-      border-radius: 999px;
+      border-radius: var(--radius);
       padding: 0 14px;
       color: var(--muted);
       font-size: 0.94rem;
@@ -153,6 +156,8 @@
       font-family: "JetBrains Mono", monospace;
       font-size: 0.85rem;
       font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     .section-lead {
@@ -182,10 +187,10 @@
       align-items: center;
       gap: 9px;
       margin-bottom: 22px;
-      border: 1px solid rgba(57, 255, 20, 0.34);
-      border-radius: 999px;
+      border: 1px solid rgba(180, 92, 255, 0.6);
+      border-radius: var(--radius);
       padding: 8px 13px;
-      background: rgba(57, 255, 20, 0.08);
+      background: rgba(180, 92, 255, 0.1);
       color: var(--green);
       font-family: "JetBrains Mono", monospace;
       font-size: 0.82rem;
@@ -196,7 +201,7 @@
     .badge-dot {
       width: 9px;
       height: 9px;
-      border-radius: 999px;
+      border-radius: var(--radius);
       background: var(--green);
       box-shadow: 0 0 16px var(--green);
     }
@@ -270,13 +275,13 @@
 
     .btn-primary {
       background: var(--green);
-      color: #07110b;
-      box-shadow: 0 0 24px rgba(57, 255, 20, 0.22);
+      color: #12051d;
+      box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.2);
     }
 
     .btn-secondary {
-      border-color: rgba(124, 58, 237, 0.7);
-      background: rgba(124, 58, 237, 0.12);
+      border-color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text);
     }
 
@@ -293,7 +298,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 0 13px;
-      background: rgba(22, 27, 34, 0.78);
+      background: rgba(18, 13, 27, 0.88);
       color: var(--muted);
       font-weight: 700;
       transition: color 180ms ease, border-color 180ms ease, transform 180ms ease;
@@ -301,7 +306,7 @@
 
     .social-links a:hover,
     .contact-link:hover {
-      border-color: rgba(57, 255, 20, 0.5);
+      border-color: rgba(180, 92, 255, 0.8);
       color: var(--green);
       transform: translateY(-2px);
     }
@@ -310,7 +315,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       overflow: hidden;
-      background: rgba(22, 27, 34, 0.82);
+      background: rgba(18, 13, 27, 0.9);
       box-shadow: var(--shadow);
     }
 
@@ -321,18 +326,18 @@
       min-height: 42px;
       border-bottom: 1px solid var(--line);
       padding: 0 15px;
-      background: #0b1220;
+      background: #0c0812;
     }
 
     .terminal-dot {
       width: 11px;
       height: 11px;
-      border-radius: 999px;
-      background: #ef4444;
+      border-radius: var(--radius);
+      background: #7c3aed;
     }
 
     .terminal-dot:nth-child(2) {
-      background: #f59e0b;
+      background: #b45cff;
     }
 
     .terminal-dot:nth-child(3) {
@@ -389,7 +394,7 @@
     .contact-form {
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      background: rgba(22, 27, 34, 0.78);
+      background: rgba(18, 13, 27, 0.88);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
     }
 
@@ -400,7 +405,7 @@
     .profile-card img {
       width: 100%;
       aspect-ratio: 1;
-      border: 2px solid rgba(57, 255, 20, 0.32);
+      border: 2px solid rgba(180, 92, 255, 0.65);
       border-radius: var(--radius);
       object-fit: cover;
     }
@@ -442,8 +447,8 @@
       height: 12px;
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 999px;
-      background: #0b1220;
+      border-radius: var(--radius);
+      background: #0c0812;
     }
 
     .skill-fill {
@@ -487,8 +492,15 @@
     .study-grid,
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
+    }
+
+    .study-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
 
     .study-card {
@@ -530,7 +542,7 @@
     }
 
     .project-card:hover {
-      border-color: rgba(57, 255, 20, 0.45);
+      border-color: rgba(180, 92, 255, 0.8);
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
       transform: translateY(-6px);
     }
@@ -564,10 +576,10 @@
     }
 
     .tag {
-      border: 1px solid rgba(57, 255, 20, 0.24);
-      border-radius: 999px;
+      border: 1px solid rgba(180, 92, 255, 0.48);
+      border-radius: var(--radius);
       padding: 5px 10px;
-      background: rgba(57, 255, 20, 0.07);
+      background: rgba(180, 92, 255, 0.09);
       color: var(--green);
       font-family: "JetBrains Mono", monospace;
       font-size: 0.78rem;
@@ -582,8 +594,8 @@
     .future-card {
       border-style: dashed;
       background:
-        linear-gradient(135deg, rgba(57, 255, 20, 0.08), rgba(124, 58, 237, 0.12)),
-        rgba(22, 27, 34, 0.6);
+        linear-gradient(135deg, rgba(180, 92, 255, 0.14), rgba(255, 255, 255, 0.04)),
+        rgba(18, 13, 27, 0.7);
     }
 
     .timeline {
@@ -616,16 +628,16 @@
       width: 22px;
       height: 22px;
       border: 4px solid var(--bg);
-      border-radius: 999px;
+      border-radius: var(--radius);
       background: var(--green);
-      box-shadow: 0 0 18px rgba(57, 255, 20, 0.55);
+      box-shadow: 0 0 18px rgba(180, 92, 255, 0.55);
     }
 
     .timeline-content {
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px 20px;
-      background: rgba(22, 27, 34, 0.78);
+      background: rgba(18, 13, 27, 0.88);
     }
 
     .timeline-content time {
@@ -690,7 +702,7 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 13px 14px;
-      background: #0b1220;
+      background: #0c0812;
       color: var(--text);
       font: inherit;
       outline: none;
@@ -704,8 +716,8 @@
 
     input:focus,
     textarea:focus {
-      border-color: rgba(57, 255, 20, 0.72);
-      box-shadow: 0 0 0 4px rgba(57, 255, 20, 0.1);
+      border-color: rgba(180, 92, 255, 0.9);
+      box-shadow: 0 0 0 4px rgba(180, 92, 255, 0.12);
     }
 
     .form-note {
@@ -746,11 +758,11 @@
 
     @keyframes pulse {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.18);
+        box-shadow: 0 0 0 0 rgba(180, 92, 255, 0.18);
       }
 
       50% {
-        box-shadow: 0 0 0 10px rgba(57, 255, 20, 0);
+        box-shadow: 0 0 0 10px rgba(180, 92, 255, 0);
       }
     }
 
@@ -770,7 +782,7 @@
         border: 1px solid var(--line);
         border-radius: var(--radius);
         padding: 10px;
-        background: rgba(13, 17, 23, 0.98);
+        background: rgba(8, 6, 13, 0.98);
         box-shadow: var(--shadow);
       }
 
@@ -869,15 +881,15 @@
         <div class="hero-content reveal">
           <div class="badge">
             <span class="badge-dot" aria-hidden="true"></span>
-            Open to Work
+            Em evolução constante
           </div>
           <h1>Carlos <span>Eduardo</span></h1>
           <p class="type-row">
             <span class="typewriter" aria-live="polite"></span><span class="cursor">|</span>
           </p>
           <p class="hero-copy">
-            Desenvolvedor Python com interesse em Linux e segurança da informação.
-            Focado em construir uma base sólida em programação, automação e boas práticas.
+            Desenvolvedor Python com o objetivo de me especializar em segurança ofensiva.
+            Estou construindo essa trajetória com Python, Linux, Git, boas práticas e muita prática de raciocínio.
           </p>
 
           <div class="hero-actions">
@@ -912,15 +924,15 @@
           <div class="terminal-body">
             <p class="terminal-line"><strong>$ whoami</strong></p>
             <p class="terminal-line">Carlos Eduardo</p>
-            <p class="terminal-line"><strong>$ stack --current</strong></p>
+            <p class="terminal-line"><strong>$ foco --atual</strong></p>
             <ul class="terminal-list">
               <li><i class="fa-brands fa-python" aria-hidden="true"></i> Python</li>
               <li><i class="fa-brands fa-linux" aria-hidden="true"></i> Linux</li>
-              <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Cybersecurity</li>
+              <li><i class="fa-solid fa-cubes" aria-hidden="true"></i> Python POO</li>
               <li><i class="fa-solid fa-code-branch" aria-hidden="true"></i> Git/GitHub</li>
             </ul>
-            <p class="terminal-line" style="margin-top: 24px;"><strong>$ status</strong></p>
-            <p class="terminal-line">aprendendo, praticando e compartilhando a jornada.</p>
+            <p class="terminal-line" style="margin-top: 24px;"><strong>$ objetivo --futuro</strong></p>
+            <p class="terminal-line">Segurança ofensiva com Python, C, C++ e pentest.</p>
           </div>
         </aside>
       </div>
@@ -929,38 +941,38 @@
     <section id="sobre" class="reveal">
       <div class="container">
         <span class="section-kicker"><i class="fa-solid fa-user-astronaut" aria-hidden="true"></i> Sobre mim</span>
-        <h2 class="section-title">Base sólida, curiosidade prática e foco em segurança.</h2>
+        <h2 class="section-title">Python hoje. Segurança ofensiva como destino.</h2>
         <p class="section-lead">
-          Um perfil em construção constante, com atenção aos fundamentos e vontade real de transformar estudo em prática.
+          Uma jornada construída com prática diária, fundamentos bem feitos e projetos que mostram a evolução.
         </p>
 
         <div class="about-grid">
           <article class="profile-card">
             <img src="https://avatars.githubusercontent.com/u/220083133?v=4" alt="Foto de perfil de Carlos Eduardo">
             <h3>Carlos Eduardo</h3>
-            <p>Python • Linux • Cybersecurity</p>
+            <p>Python • Linux • Segurança ofensiva</p>
           </article>
 
           <div class="about-content">
             <p>
-              Desenvolvedor Python iniciante com foco em cybersecurity, estudando de forma autodidata
-              e com forte interesse por Linux, segurança da informação e automação. Compartilha sua jornada de
-              aprendizado no LinkedIn enquanto constrói projetos, fortalece lógica de programação e
-              pratica boas práticas de desenvolvimento.
+              Sou desenvolvedor Python e meu objetivo é me especializar em segurança ofensiva. Estudo de forma
+              autodidata, fortalecendo lógica, algoritmos, Linux, Git e boas práticas de desenvolvimento enquanto
+              construo projetos. C, C++ e pentest fazem parte dos próximos passos da minha trajetória — ainda estou
+              construindo a base antes de chegar neles.
             </p>
 
             <div class="skills" aria-label="Habilidades">
               <div class="skill">
-                <div class="skill-head"><span>Python</span><span>65%</span></div>
-                <div class="skill-track"><div class="skill-fill" data-width="65%"></div></div>
+                <div class="skill-head"><span>Python</span><span>50%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="50%"></div></div>
               </div>
               <div class="skill">
-                <div class="skill-head"><span>Linux</span><span>60%</span></div>
-                <div class="skill-track"><div class="skill-fill" data-width="60%"></div></div>
+                <div class="skill-head"><span>Linux</span><span>45%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="45%"></div></div>
               </div>
               <div class="skill">
-                <div class="skill-head"><span>Git/GitHub</span><span>55%</span></div>
-                <div class="skill-track"><div class="skill-fill" data-width="55%"></div></div>
+                <div class="skill-head"><span>Git/GitHub</span><span>70%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="70%"></div></div>
               </div>
               <div class="skill">
                 <div class="skill-head"><span>Lógica de Programação</span><span>70%</span></div>
@@ -977,12 +989,12 @@
               <div class="fact-card">
                 <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
                 <span>Foco atual</span>
-                <strong>Python + Algoritmos</strong>
+                <strong>Python POO + Git</strong>
               </div>
               <div class="fact-card">
                 <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
                 <span>Objetivo</span>
-                <strong>Trabalhar com cybersecurity</strong>
+                <strong>Especialista em segurança ofensiva</strong>
               </div>
             </div>
           </div>
@@ -992,32 +1004,46 @@
 
     <section id="estudos" class="reveal">
       <div class="container">
-        <span class="section-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Estudando agora</span>
-        <h2 class="section-title">Aprendizado com rotina e direção.</h2>
+        <span class="section-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Em estudo</span>
+        <h2 class="section-title">Fundamentos que viram prática.</h2>
         <p class="section-lead">
-          O foco atual está nos fundamentos que sustentam projetos melhores e uma entrada mais consistente em segurança.
+          Cada assunto abaixo ajuda a criar código mais sólido agora e prepara o caminho para a segurança ofensiva depois.
         </p>
 
         <div class="study-grid">
           <article class="study-card">
             <i class="fa-brands fa-python" aria-hidden="true"></i>
             <div>
-              <strong>Python</strong>
-              <span>Funções, modularização e scripts úteis.</span>
+              <strong>Python POO</strong>
+              <span>Herança, encapsulamento e abstração concluídos; polimorfismo é o próximo passo.</span>
             </div>
           </article>
           <article class="study-card">
             <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
             <div>
               <strong>Algoritmos</strong>
-              <span>Lógica, estruturas e resolução de problemas.</span>
+              <span>Lógica, estruturas e resolução de problemas na prática.</span>
             </div>
           </article>
           <article class="study-card">
             <i class="fa-brands fa-linux" aria-hidden="true"></i>
             <div>
               <strong>Linux</strong>
-              <span>Terminal, ambiente dev e base para segurança.</span>
+              <span>Testando comandos no terminal e conhecendo o sistema na prática.</span>
+            </div>
+          </article>
+          <article class="study-card">
+            <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
+            <div>
+              <strong>Git e GitHub</strong>
+              <span>Versionamento praticado na mão e com apoio de IA.</span>
+            </div>
+          </article>
+          <article class="study-card">
+            <i class="fa-solid fa-brain" aria-hidden="true"></i>
+            <div>
+              <strong>Boas práticas e raciocínio</strong>
+              <span>Organização, código legível e desenvolvimento contínuo do raciocínio.</span>
             </div>
           </article>
         </div>
@@ -1027,9 +1053,9 @@
     <section id="projetos" class="reveal">
       <div class="container">
         <span class="section-kicker"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Projetos</span>
-        <h2 class="section-title">Projetos publicados e próximos passos.</h2>
+        <h2 class="section-title">Projetos publicados.</h2>
         <p class="section-lead">
-          Repositórios simples, focados em praticar fundamentos de Python, terminal, algoritmos e organização de código.
+          Repositórios que registram minha prática com Python, POO, terminal e organização de código.
         </p>
 
         <div class="projects-grid">
@@ -1051,34 +1077,51 @@
           </article>
 
           <article class="project-card">
-            <div class="project-icon"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
-            <h3>Gerador de CPF</h3>
+            <div class="project-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
+            <h3>POO</h3>
             <p>
-              Script que gera CPFs válidos aplicando o algoritmo oficial da Receita Federal brasileira para cálculo dos dígitos verificadores.
+              Repositório de estudos e exercícios de Programação Orientada a Objetos, aplicando os conceitos aprendidos em Python.
             </p>
             <div class="tags">
               <span class="tag">Python</span>
-              <span class="tag">Algoritmos</span>
+              <span class="tag">POO</span>
+              <span class="tag">Estudos</span>
             </div>
-            <a class="btn btn-secondary" href="https://github.com/carlos-eduardoc/Gerador-de-CPF" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-secondary" href="https://github.com/carlos-eduardoc/poo" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-github" aria-hidden="true"></i>
               Ver no GitHub
             </a>
           </article>
 
           <article class="project-card">
-            <div class="project-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
-            <h3>Gerenciamento de Tarefas</h3>
+            <div class="project-icon"><i class="fa-solid fa-building-columns" aria-hidden="true"></i></div>
+            <h3>Byte Bank CLI</h3>
             <p>
-              Modelo CRUD sem banco de dados para gerenciar uma lista de tarefas, praticando criação,
-              listagem, atualização e remoção de itens em Python.
+              Projeto de linha de comando para praticar Python, organização da lógica e construção de uma aplicação no terminal.
             </p>
             <div class="tags">
               <span class="tag">Python</span>
-              <span class="tag">CRUD</span>
-              <span class="tag">Terminal</span>
+              <span class="tag">CLI</span>
+              <span class="tag">Git</span>
             </div>
-            <a class="btn btn-secondary" href="https://github.com/carlos-eduardoc/Gerenciamento-de-Lista-de-tarefas" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-secondary" href="https://github.com/carlos-eduardoc/byte-bank-cli" target="_blank" rel="noopener noreferrer">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              Ver no GitHub
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+            <h3>PowerUp</h3>
+            <p>
+              Projeto publicado para registrar a prática contínua, a evolução em Python e a organização do código no GitHub.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">Prática</span>
+              <span class="tag">GitHub</span>
+            </div>
+            <a class="btn btn-secondary" href="https://github.com/carlos-eduardoc/PowerUp" target="_blank" rel="noopener noreferrer">
               <i class="fa-brands fa-github" aria-hidden="true"></i>
               Ver no GitHub
             </a>
@@ -1090,50 +1133,50 @@
     <section id="jornada" class="reveal">
       <div class="container">
         <span class="section-kicker"><i class="fa-solid fa-route" aria-hidden="true"></i> Jornada</span>
-        <h2 class="section-title">Uma evolução construída etapa por etapa.</h2>
+        <h2 class="section-title">Uma evolução construída passo a passo.</h2>
         <p class="section-lead">
-          Da primeira base em Python aos próximos desafios em automação, segurança e exploração técnica.
+          O caminho começou no celular e segue com prática consciente, base técnica e um objetivo claro.
         </p>
 
         <div class="timeline">
           <article class="timeline-item">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-content">
-              <time>2024</time>
-              <h3>Início do aprendizado de Python</h3>
-              <p>Primeiros passos com lógica, sintaxe, terminal e resolução de exercícios.</p>
+              <time>Janeiro — Março de 2026</time>
+              <h3>Primeiros passos com lógica em Python</h3>
+              <p>Comecei a estudar lógica em Python pelo celular, acompanhando um curso da Udemy.</p>
             </div>
           </article>
           <article class="timeline-item">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-content">
-              <time>2025</time>
-              <h3>Primeiro projeto publicado no GitHub</h3>
-              <p>Publicação do projeto Videoteca, aplicando listas, tuplas e fluxo de terminal.</p>
+              <time>Abril de 2026</time>
+              <h3>Retorno aos estudos</h3>
+              <p>Depois de um período desfocado, voltei a estudar no celular, começando o Mundo 1 de Python do Curso em Vídeo.</p>
             </div>
           </article>
           <article class="timeline-item">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-content">
-              <time>2025</time>
-              <h3>Estudo de algoritmos</h3>
-              <p>Leitura e prática com Grokking Algorithms para fortalecer raciocínio computacional.</p>
+              <time>Maio de 2026</time>
+              <h3>Notebook novo e base consolidada</h3>
+              <p>Ganhei meu notebook e concluí os Mundos 2 e 3, adquirindo muito conhecimento e uma base mais sólida em Python.</p>
             </div>
           </article>
           <article class="timeline-item">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-content">
-              <time>Em andamento</time>
-              <h3>Funções, modularização e estruturas de dados</h3>
-              <p>Aprofundamento em código mais organizado, reutilizável e preparado para projetos maiores.</p>
+              <time>Agora</time>
+              <h3>Prática no terminal, POO e Git</h3>
+              <p>Testo comandos do Linux na mão, estudo Python POO no Mundo 4 usando documentação e sigo aprendendo Git manualmente e com IA.</p>
             </div>
           </article>
           <article class="timeline-item">
             <span class="timeline-dot" aria-hidden="true"></span>
             <div class="timeline-content">
               <time>Futuro</time>
-              <h3>Cybersecurity, exploit development e automação</h3>
-              <p>Aplicar Python e Linux em segurança ofensiva, scripts de apoio e laboratórios práticos.</p>
+              <h3>Projetos mais completos e segurança ofensiva</h3>
+              <p>Concluir POO, aprender interfaces e bancos de dados para evoluir os projetos; depois, avançar em C, C++ e pentest em ambientes legais de estudo.</p>
             </div>
           </article>
         </div>
@@ -1145,7 +1188,7 @@
         <span class="section-kicker"><i class="fa-solid fa-comments" aria-hidden="true"></i> Contato</span>
         <h2 class="section-title">Aberto a oportunidades, colaborações e conexões!</h2>
         <p class="section-lead">
-          Vamos conversar sobre tecnologia, aprendizado, Python, Linux ou caminhos para cybersecurity.
+          Vamos conversar sobre tecnologia, aprendizado, Python, Linux ou segurança ofensiva.
         </p>
 
         <div class="contact-grid">
@@ -1155,9 +1198,9 @@
               Acompanhe meus projetos no GitHub e minha jornada de aprendizado no LinkedIn.
             </p>
             <div class="contact-links">
-              <a class="contact-link" href="mailto:carlosprofissional0@outlook.com">
+              <a class="contact-link" href="mailto:unistudios561@gmail.com">
                 <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-                carlosprofissional0@outlook.com
+                unistudios561@gmail.com
               </a>
               <a class="contact-link" href="https://github.com/carlos-eduardoc" target="_blank" rel="noopener noreferrer">
                 <i class="fa-brands fa-github" aria-hidden="true"></i>
@@ -1203,7 +1246,7 @@
 
   <script>
     // Efeito typewriter do hero.
-    const titles = ["Desenvolvedor Python", "Entusiasta de Cybersecurity", "Linux User"];
+    const titles = ["Desenvolvedor Python", "Python • Linux • Git", "Objetivo: Segurança Ofensiva"];
     const typewriter = document.querySelector(".typewriter");
     let titleIndex = 0;
     let charIndex = 0;
@@ -1303,7 +1346,7 @@
     // Formulário via mailto: abre o cliente de e-mail do visitante com os dados preenchidos.
     const contactForm = document.querySelector("#contactForm");
     const formNote = document.querySelector("#formNote");
-    const contactEmail = "carlosprofissional0@outlook.com";
+    const contactEmail = "unistudios561@gmail.com";
 
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
